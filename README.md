@@ -37,11 +37,7 @@ Note: This Project is still in development so no there are no releases avaliable
 - Firefox 161.0
 - Edge 158.0.4370.45
 - Storage:
-  - With DLC: 10 GiB required
-  - Without DLC: 6 GiB required
-
-> [!NOTE]
-> More storage space may be required if uncompressed game files are provided during installation.
+  No Local Storage Required
 
 ## How to Install
 
