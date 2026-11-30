@@ -32,9 +32,10 @@ Note: This Project is still in development so no there are no releases avaliable
   - Intel: HD Graphics 510 (Skylake)
 - Memory:
   - 6 GB minimum
-- Operating System:
-  - Windows 10 (version 1909)
-  - A modern Linux distro such as Ubuntu 22.04 LTS
+- Web Browser version requirements
+- Chrome 159.0.8154.33/.34
+- Firefox 161.0
+- Edge 158.0.4370.45
 - Storage:
   - With DLC: 10 GiB required
   - Without DLC: 6 GiB required
