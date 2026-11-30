@@ -294,4 +294,4 @@ Refer to the left column of [this enum template](https://github.com/hedge-dev/Un
 
 - Raymond Chen: Useful resources on Windows application development with his blog ["The Old New Thing"](https://devblogs.microsoft.com/oldnewthing/).
 
-- Special thanks to Claude AI for instructing me to make it. https://claude.ai/chat/3085541f-5b5f-438b-80b6-b0769ee1a244
+- Claude AI: Helping me recompile the Xbox 360 to web assembly. [Claude](https://claude.ai/chat/3085541f-5b5f-438b-80b6-b0769ee1a244)
