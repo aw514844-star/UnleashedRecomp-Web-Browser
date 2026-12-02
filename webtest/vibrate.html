@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Vibration test</title>
+<style>
+  body { font-family: sans-serif; background: #111; color: #eee; padding: 20px; }
+  #log { white-space: pre-wrap; font-family: monospace; }
+  .big { font-size: 22px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<h2>Controller vibration test</h2>
+<div class="big">1. Plug in or connect your PS4 controller.<br>
+2. Press any button once so the browser sees it.<br>
+3. Press <b>Square</b> to vibrate.</div>
+<div id="log">Waiting for a controller...</div>
+<script>
+const logbox = document.getElementById("log");
+let wasDown = {};
+function loop() {
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  let text = "";
+  for (const gp of pads) {
+    if (!gp) continue;
+    const canRumble = !!(gp.vibrationActuator && gp.vibrationActuator.playEffect);
+    text += "Controller: " + gp.id + "\n";
+    text += "Vibration supported: " + canRumble + "\n";
+    const down = gp.buttons[2] && gp.buttons[2].pressed; // Square on PS4
+    text += "Square pressed: " + !!down + "\n\n";
+    if (down && !wasDown[gp.index] && canRumble) {
+      gp.vibrationActuator.playEffect("dual-rumble", {
+        startDelay: 0,
+        duration: 250,
+        weakMagnitude: 1.0,
+        strongMagnitude: 1.0
+      }).catch(e => { logbox.textContent += "\nRumble error: " + e; });
+    }
+    wasDown[gp.index] = down;
+  }
+  if (text) logbox.textContent = text;
+  requestAnimationFrame(loop);
+}
+window.addEventListener("gamepadconnected", () => { logbox.textContent = "Controller found."; });
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
